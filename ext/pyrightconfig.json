@@ -1,0 +1,10 @@
+{
+  "include": ["agent_ext", "tests"],
+  "extraPaths": ["../new"],
+  "typeCheckingMode": "basic",
+  "pythonVersion": "3.12",
+  "pythonPlatform": "Linux",
+  "venvPath": "..",
+  "venv": ".venv",
+  "reportMissingTypeStubs": "none"
+}

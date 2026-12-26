@@ -1,0 +1,1 @@
+"""In-container framework client overlay for agent_core scoped plugin channels."""

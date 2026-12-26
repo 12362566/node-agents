@@ -1,0 +1,1 @@
+"""Framework in-container plugin client entrypoints."""

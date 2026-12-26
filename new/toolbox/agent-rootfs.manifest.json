@@ -1,0 +1,54 @@
+{
+  "archive": "agent-rootfs.tar.gz",
+  "build": {
+    "excluded": [
+      "__pycache__",
+      ".pyc",
+      ".pyo"
+    ],
+    "libc": "glibc-2.44",
+    "normalized_prefix": "/usr",
+    "platform": "linux-x86_64",
+    "pyro5": "5.17",
+    "python": "3.12.9",
+    "serpent": "1.43"
+  },
+  "forbidden_paths": [
+    "/usr/lib/python3.12/site-packages/container/agent/server",
+    "/usr/lib/python3.12/site-packages/container/agent/client/proxy_runner.py"
+  ],
+  "format": "tar.gz",
+  "manifest_version": 1,
+  "name": "agent-rootfs",
+  "reproducible": {
+    "gid": 0,
+    "gname": "root",
+    "gzip_mtime": 0,
+    "member_order": "sorted",
+    "mtime": 0,
+    "uid": 0,
+    "uname": "root"
+  },
+  "required_paths": [
+    "/bin/echo",
+    "/usr/bin/python3",
+    "/usr/lib/python3.12/os.py",
+    "/usr/lib/python3.12/site-packages/Pyro5/__init__.py",
+    "/usr/lib/python3.12/site-packages/serpent.py",
+    "/usr/lib/python3.12/site-packages/container/__init__.py",
+    "/usr/lib/python3.12/site-packages/container/agent/__init__.py",
+    "/usr/lib/python3.12/site-packages/container/agent/client/__init__.py",
+    "/usr/lib/python3.12/site-packages/container/agent/client/client.py",
+    "/usr/lib/python3.12/site-packages/container/agent/client/proxy.py",
+    "/etc/agent-rootfs-version",
+    "/workspace",
+    "/skills",
+    "/tmp",
+    "/proc",
+    "/dev",
+    "/home/sandbox"
+  ],
+  "sha256": "402f9ab53a527c231fb62f50868e469d2cbeae2562486d9de05671b349cb9c67",
+  "size": 33085778,
+  "version": "1.0.0"
+}

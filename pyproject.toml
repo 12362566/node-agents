@@ -1,0 +1,29 @@
+# agent-core 根配置：只服务 `new/` 运行时与 `ext/` 扩展库的测试/类型检查。
+# 上一代运行时（src/pentest_agent，LangGraph/PostgreSQL/FastAPI）已删除，其清单随之移除。
+[project]
+name = "agent-core-workspace"
+version = "0.0.0"
+description = "agent-core 工作区根：pytest/pyright 配置；可分发包见 new/pyproject.toml"
+requires-python = ">=3.12,<3.14"
+# 不作为包安装；运行时依赖直接来自仓库根 .venv，用 PYTHONPATH=new 导入。
+dependencies = []
+
+[tool.pytest.ini_options]
+# new/tests 的收集入口。运行方式见 AGENTS.md §6：
+#   PYTHONPATH=new PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider new/tests
+asyncio_mode = "auto"
+python_files = ["test_blackbox_*.py"]
+addopts = "-n0 --strict-markers"
+markers = [
+    "slow: 含 subprocess / bwrap / 环境依赖的慢用例；按 AGENTS.md §6 的条件跳过",
+]
+
+[tool.pyright]
+typeCheckingMode = "basic"
+# 框架与扩展库的权威检查入口是 ext/pyrightconfig.json（见 AGENTS.md §6）；此处只覆盖根级脚本。
+include = []
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.12"
+pythonPlatform = "Linux"
+reportMissingTypeStubs = "none"
